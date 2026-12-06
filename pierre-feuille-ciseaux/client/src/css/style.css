@@ -1,0 +1,506 @@
+/* ==========================================================
+   Pierre Feuille Ciseaux - Feuille de style
+   ========================================================== */
+
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #000000;
+  --color-surface: #1e293b;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-border: #334155;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+/* Container principal */
+.container {
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+/* Page d'accueil */
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.home-images {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.home-images img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  transition: transform 0.2s ease;
+}
+
+.home-images img:hover {
+  transform: scale(1.08);
+}
+
+.description {
+  color: var(--color-text-muted);
+  max-width: 480px;
+  font-size: 1rem;
+}
+
+/* Page à propos */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.info-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-primary);
+}
+
+.info-card p {
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.info-list li {
+  color: var(--color-text-muted);
+}
+
+.info-list li strong {
+  color: var(--color-text);
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-bottom {
+  margin-top: 1rem;
+}
+
+/* Boutons génériques */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-border);
+}
+
+/* ============================
+   PAGE DE JEU (/pfc)
+   ============================ */
+
+.game-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+/* Message */
+.message {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  text-align: center;
+  width: 100%;
+  color: var(--color-text);
+  transition: all 0.3s ease;
+}
+
+.message.waiting {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.message.success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.message.error {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* Boutons de choix */
+.choices {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.choice-btn {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  color: var(--color-text);
+  min-width: 140px;
+}
+
+.choice-btn img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.choice-btn span {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.choice-btn:not(:disabled):hover {
+  border-color: var(--color-primary);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.25);
+}
+
+.choice-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.choice-btn.selected {
+  border-color: var(--color-primary);
+  background: rgba(59, 130, 246, 0.15);
+  opacity: 1;
+}
+
+/* Zone de résultat */
+.result-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.result-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.result-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.result-player h3 {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.result-player img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--color-border);
+}
+
+.result-player span {
+  font-weight: 600;
+}
+
+.result-vs {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Message de résultat */
+.result-message {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--radius);
+}
+
+.result-message.win {
+  color: var(--color-success);
+}
+
+.result-message.lose {
+  color: var(--color-danger);
+}
+
+.result-message.draw {
+  color: var(--color-warning);
+}
+
+/* Bouton rejouer */
+.replay-btn {
+  margin-top: 0.5rem;
+}
+
+/* Classe utilitaire hidden */
+.hidden {
+  display: none !important;
+}
+
+/* ============================
+   SCOREBOARD & ROUND INFO
+   ============================ */
+
+.scoreboard {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  align-items: center;
+}
+
+.score-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 2rem;
+  text-align: center;
+  min-width: 140px;
+}
+
+.score-card h3 {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.score-card .score-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.score-separator {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.round-info {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  width: 100%;
+}
+
+.round-info strong {
+  color: var(--color-text);
+}
+
+.round-info.sudden-death {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.game-over-message {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 1rem 2rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  width: 100%;
+}
+
+.game-over-message.winner {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.game-over-message.loser {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.game-over-message.tied {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* Next round button */
+.next-round-btn {
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+.footer {
+  margin-top: 2rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .home-images img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .choice-btn {
+    min-width: 100px;
+    padding: 0.75rem;
+  }
+
+  .choice-btn img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .result-display {
+    gap: 1rem;
+  }
+
+  .result-player img {
+    width: 70px;
+    height: 70px;
+  }
+}

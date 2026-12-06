@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jouer - Pierre Feuille Ciseaux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Pierre Feuille Ciseaux</h1>
+    </header>
+
+    <main class="game-main">
+      <!-- Informations de la manche -->
+      <div id="round-info" class="round-info hidden">
+        Manche <strong id="round-number">1</strong> / <span id="total-rounds">5</span>
+      </div>
+
+      <!-- Tableau des scores -->
+      <div id="scoreboard" class="scoreboard hidden">
+        <div class="score-card">
+          <h3>Vous</h3>
+          <div id="score-player" class="score-value">0</div>
+        </div>
+        <div class="score-separator">-</div>
+        <div class="score-card">
+          <h3>Adversaire</h3>
+          <div id="score-opponent" class="score-value">0</div>
+        </div>
+      </div>
+
+      <!-- Zone de message principal -->
+      <div id="message" class="message">Connexion au serveur...</div>
+
+      <!-- Zone de choix des coups -->
+      <div id="choices" class="choices">
+        <button class="choice-btn" data-choice="pierre" disabled>
+          <img src="images/pierre.png" alt="Pierre">
+          <span>Pierre</span>
+        </button>
+        <button class="choice-btn" data-choice="feuille" disabled>
+          <img src="images/feuille.png" alt="Feuille">
+          <span>Feuille</span>
+        </button>
+        <button class="choice-btn" data-choice="ciseaux" disabled>
+          <img src="images/ciseaux.png" alt="Ciseaux">
+          <span>Ciseaux</span>
+        </button>
+      </div>
+
+      <!-- Zone d'affichage du resultat -->
+      <div id="result-area" class="result-area hidden">
+        <div class="result-display">
+          <div class="result-player">
+            <h3>Votre choix</h3>
+            <img id="your-choice-img" src="" alt="Votre choix">
+            <span id="your-choice-label"></span>
+          </div>
+          <div class="result-vs">VS</div>
+          <div class="result-player">
+            <h3>Adversaire</h3>
+            <img id="opponent-choice-img" src="" alt="Choix adversaire">
+            <span id="opponent-choice-label"></span>
+          </div>
+        </div>
+        <div id="result-message" class="result-message"></div>
+      </div>
+
+      <!-- Message de fin de partie -->
+      <div id="game-over" class="game-over-message hidden"></div>
+
+      <!-- Bouton manche suivante -->
+      <button id="next-round-btn" class="btn btn-secondary next-round-btn hidden">
+        Manche suivante
+      </button>
+
+      <!-- Bouton nouvelle partie -->
+      <button id="replay-btn" class="btn btn-primary replay-btn hidden">
+        Nouvelle partie
+      </button>
+    </main>
+
+    <nav class="nav-bottom">
+      <a href="/" class="btn btn-secondary">Accueil</a>
+    </nav>
+
+    <footer class="footer">
+      <p>TP JavaScript Full Stack &mdash; Universite Lille</p>
+    </footer>
+  </div>
+</body>
+</html>

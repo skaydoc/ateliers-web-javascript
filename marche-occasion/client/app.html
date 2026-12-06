@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vendez les vôtres - Votre marketplace personnelle">
+  <title>Vendez les vôtres — Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <span class="logo">Vendez les vôtres</span>
+      <div class="user-info-bar">
+        <span class="user-name" id="user-name">Chargement...</span>
+        <span class="user-money">
+          <span class="coin-icon">💰</span>
+          <span id="user-money">0</span> €
+        </span>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" onclick="handleLogout()">Déconnexion</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Mettre en vente -->
+      <section class="section-card sell-section">
+        <h2 class="section-title">
+          <span class="icon">🏷️</span>
+          Mettre en vente
+        </h2>
+        <form class="sell-form" id="sell-form" onsubmit="handleCreateItem(event)">
+          <div class="form-group">
+            <label for="item-description">Description de l'objet</label>
+            <input type="text" id="item-description" placeholder="Décrivez votre objet..." required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="item-price">Prix (€)</label>
+              <div class="price-input-wrapper">
+                <span class="currency">€</span>
+                <input type="number" id="item-price" placeholder="0.00" min="0.01" step="0.01" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="sell-btn">Mettre en vente</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Mes objets en vente -->
+      <section class="section-card my-items-section">
+        <h2 class="section-title">
+          <span class="icon">📦</span>
+          Mes objets en vente
+        </h2>
+        <div class="items-list" id="my-items-list">
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>Aucun objet en vente pour le moment</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Objets des autres -->
+      <section class="section-card others-items-section">
+        <h2 class="section-title">
+          <span class="icon">🛒</span>
+          Objets à acheter
+        </h2>
+        <div class="items-list" id="others-items-list">
+          <div class="empty-state">
+            <div class="empty-icon">🏪</div>
+            <p>Aucun objet disponible à l'achat</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dernier achat -->
+      <section class="section-card last-purchase-section" id="last-purchase-section">
+        <div class="last-purchase-banner">
+          <span class="purchase-icon">🎉</span>
+          <div class="purchase-details">
+            <div class="purchase-title">Dernier achat</div>
+            <div class="purchase-info" id="last-purchase-info"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

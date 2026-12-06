@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A propos - Pierre Feuille Ciseaux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>A propos</h1>
+    </header>
+
+    <main class="about-content">
+      <div class="info-card">
+        <h2>Pierre Feuille Ciseaux</h2>
+        <ul class="info-list">
+          <li><strong>Version :</strong> 1.0.0</li>
+          <li><strong>Auteur :</strong> Harriga Aymane</li>
+          <li><strong>Universite :</strong> Universite Lille - FST - Departement Informatique</li>
+          <li><strong>UE :</strong> JavaScript Full Stack</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>Technologies utilisees</h2>
+        <ul class="info-list">
+          <li>Node.js &mdash; serveur HTTP</li>
+          <li>Socket.io &mdash; communication temps reel</li>
+          <li>Webpack &mdash; gestion du code client</li>
+          <li>HTML / CSS / JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>Regles du jeu</h2>
+        <p>
+          Deux joueurs s'affrontent en temps reel. Chacun choisit un coup parmi
+          Pierre, Feuille ou Ciseaux. Les regles sont simples :
+        </p>
+        <ul class="info-list">
+          <li>La Pierre bat les Ciseaux</li>
+          <li>Les Ciseaux battent la Feuille</li>
+          <li>La Feuille bat la Pierre</li>
+        </ul>
+        <p>
+          Le jeu se deroule en 5 manches. Chaque manche gagnee rapporte 1 point.
+          A la fin des 5 manches, le joueur avec le plus de points gagne.
+          En cas d'egalite, une mort subite se declenche : la prochaine manche
+          gagnee decide du vainqueur.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>Modes de jeu</h2>
+        <ul class="info-list">
+          <li><strong>2 joueurs :</strong> Affrontez un autre joueur en temps reel sur /pfc</li>
+          <li><strong>Contre l'IA :</strong> Jouez contre un adversaire virtuel sur /pfcia</li>
+        </ul>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="btn btn-secondary">Accueil</a>
+        <a href="/pfc" class="btn btn-primary">Jouer (2 joueurs)</a>
+        <a href="/pfcia" class="btn btn-primary">Jouer vs IA</a>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p>TP JavaScript Full Stack &mdash; Universite Lille</p>
+    </footer>
+  </div>
+</body>
+</html>

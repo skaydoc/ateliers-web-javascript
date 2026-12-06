@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+mongodb-data/
+data/
+pierre-feuille-ciseaux/server/public/
